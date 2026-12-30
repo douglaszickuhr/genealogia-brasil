@@ -56,14 +56,14 @@ Não consegue gravar? Trabalhe na conversa. No fim de cada parte, entregue o dos
 
 A pessoa tem fotos de documento, certidões ou áudios? Ela pode mandar na conversa ou soltar tudo em `minha-familia/entrada/`. Separar, dar nome e guardar é com você (roteiro `organizar`).
 
-Ela já tem a árvore em outro site ou programa? Peça o arquivo GEDCOM (termina em `.ged`), guarde em `minha-familia/entrada/` e rode `python3 ferramentas/gedcom.py importar ARQUIVO --para-nomes minha-familia/nomes.csv`. Se ela quiser a árvore em HTML, acrescente `--para-arvore minha-familia/arvore/dados --raiz CODIGO`, com o código dela no arquivo. O que veio do GEDCOM é memória da família, não prova: falta achar o documento de cada passo.
+Ela já tem a árvore em outro site ou programa? Peça o arquivo GEDCOM (termina em `.ged`), guarde em `minha-familia/entrada/` e rode `python3 ferramentas/gedcom.py importar ARQUIVO --para-nomes minha-familia/nomes.csv`. Se ela quiser a árvore em HTML, acrescente `--para-arvore minha-familia/arvore/dados --raiz CODIGO`, com o código dela no arquivo. O que veio do GEDCOM é memória da família, não prova: falta achar o documento de cada passo. Já existe uma árvore aqui? Então não importe por cima: `python3 ferramentas/comparar.py ARQUIVO` mostra o que só a outra tem e onde as duas discordam.
 
 ## 5. Combine como vai ser no FamilySearch
 
 Explique em poucas linhas e deixe a pessoa escolher:
 
 - **Modo navegador.** Você usa o navegador dela, com a conta dela aberta, lê uma página por vez e trabalha sozinho. Foi assim que este kit nasceu. O aviso: os termos do FamilySearch proíbem usar programa para baixar em lote ou coletar conteúdo sem autorização, e o `robots.txt` do site pede que robôs não abram registros e fichas. Os termos não falam de assistente de IA. O risco, se houver, é da conta dela.
-- **Modo links.** Você entrega a lista do que abrir, com nome, ano, livro e grafias. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
+- **Modo links.** Você entrega a lista do que abrir, com nome, ano, livro e grafias. `python3 ferramentas/links.py --nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"` dá as buscas com o endereço já preenchido. Com a árvore montada, `--pagina` faz uma página com um botão para cada uma. Ela abre, salva a imagem em `minha-familia/evidencias/` e você lê.
 
 Anote a escolha no dossiê. Não pergunte de novo.
 

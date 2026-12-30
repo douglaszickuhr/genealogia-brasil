@@ -38,6 +38,8 @@ Testado em 29/12/2026, no aplicativo para Mac. No Windows, não testei. *Engana:
 
 Na busca de registros também existem `q.fatherGivenName`, `q.fatherSurname`, `q.motherGivenName`, `q.motherSurname`, `q.spouseGivenName`, `q.birthLikeDate.from` e `.to`, e `q.filmNumber` para ficar dentro de um livro.
 
+**Para não montar na mão:** `python3 ferramentas/links.py` escreve os endereços deste guia já preenchidos, para o papel que falta de cada pessoa da árvore. Só tem um nome? `--nome "NOME" --nasceu ANO --lugar "CIDADE, ESTADO"`. Ele não abre nada: quem clica é você, uma busca por vez. Os campos estão também na [lista oficial, em inglês](https://developers.familysearch.org/main/docs/query-terms) (lida em 30/12/2026).
+
 **Filtros do texto completo.** Ele também aceita filtro escrito no endereço, depois de `familysearch.org/pt/search/full-text/results?`. Junte com `&`:
 
 | Filtro | Para quê |
@@ -520,6 +522,21 @@ Testado em 28/12/2026, num filme de óbitos de registro civil da Paraíba, com 3
 
 Testado em 29/12/2026, num filme paroquial de 761 imagens com três livros de batismo: entre o item 1 e o 2 havia cadeados, entre o 2 e o 3 não havia nada, e o código mudou entre as imagens 290 e 331. Dica de [marproducoes](https://github.com/marproducoes).
 
+### A margem do óbito leva ao casamento, e a do casamento confirma
+O óbito de quem morreu casado costuma dar só os pais do falecido. O casamento dá os pais dos dois. Quando a busca por nome não acha o casamento, a margem do óbito pode dizer em que livro ele está (é o caminho 115 de [caminhos](01-caminhos.md), no sentido contrário ao do exemplo de lá).
+
+1. Abra a imagem do óbito e leia a margem. Além do talão, o oficial às vezes escreve "tem registro de casamento no livro N, fls. X". No texto, "casado neste cartório" já avisa que o casamento é dali.
+2. Ache o livro N no filme de casamentos (veja a seção acima, do filme com vários livros).
+3. **Não confie no número da folha da margem.** Ele é escrito depressa. Antes de folhear, veja se o livro tem [índice no começo](#o-índice-no-começo-do-livro) ou [no fim](#o-índice-no-fim-do-livro) e procure o primeiro nome do noivo: a folha do índice é a que vale.
+4. Leia o casamento e, depois, as duas margens dele. O cartório anota ali a morte de cada um, com livro e folha. Se a do noivo aponta a folha do óbito de onde você saiu, é o mesmo homem, e não um homônimo.
+5. O assento continua? A mesma página pode ter sido filmada duas ou três vezes seguidas, com exposições diferentes. Passe as repetidas: a continuação está na primeira imagem diferente.
+
+**Exemplo inventado:** o óbito de Tibúrcio Jatobá, de 1953, traz na margem "tem registro de casamento no livro 9". No índice do começo do livro 9, letra T: "Tibúrcio Jatobá e Rita Curió, f. 80 a 81". Na folha 80, o casamento de 1926 dá os pais dos dois, e a margem diz "o contraente faleceu, livro C-15, fls. 12": a mesma folha do óbito.
+
+**Quando engana:** a margem dizia "fls. 21" e o casamento estava na folha 214, como mostrou o índice do livro. O índice do livro pode ser incompleto: num deles a letra S tinha três casais. O índice por nome do site, quando tem o casamento, pode trazê-lo com a década e o sobrenome errados; um de 1908 estava como 1938, com outro sobrenome, e só a margem do óbito levou a ele. E a margem do casamento pode mandar para uma folha de óbito que não é a certa: confira pelo dia.
+
+Testado em 29/12/2026, num cartório do sertão da Paraíba, em três casais: os três casamentos estavam fora da busca por nome ou com o ano errado nela, e nos três a margem do casamento devolveu a folha do óbito. Dica de [dantba](https://github.com/dantba).
+
 ### Livro "desordenado": mapeie os anos antes de ler
 No catálogo, muitos livros aparecem como "desordenado : falta anos". Antes de ler página por página, descubra que anos o livro tem. Assim você não gasta horas num livro que nem tem o ano procurado.
 
@@ -594,6 +611,17 @@ Quando um livro paroquial apresenta um bloco de páginas lavadas por umidade, ra
 **Exemplo inventado:** na Vila do Ipê, o Livro 4 de Batismos (*"jun. de 1823 — fev. de 1837"*) tem todas as 28 páginas de dezembro de `1823` a março de `1825` lavadas por água, apagando `1824` inteiro. Listando o filme por `imageGroupNumbers=`, o item anterior (*"mar. de 1820 — ago. de 1824"*) sobrepõe quinze meses (`jun/1823` a `ago/1824`) em papel seco e tinta preta legível, e devolve oito dos doze meses que pareciam perdidos. Em algumas dessas páginas o índice automático está em branco.
 
 **Quando engana:** a sobreposição pode cobrir só parte do trecho danificado (por exemplo, até agosto, deixando setembro a dezembro sem segunda via) ou reunir apenas cadernos de desobriga das capelas rurais sem repetir todos os batismos da sede. Se a pessoa não aparecer nos meses resgatados, anote no diário quais meses exatos continuam sem segunda via. Testado em 29/12/2026 num microfilme paroquial do século 19, resgatando oito meses seguidos de `1824` (19 aberturas legíveis, duas delas sem nenhum índice automático). Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 225](https://github.com/jotage0410/genealogia-brasil/pull/225).
+
+### O livro de casamentos que é de fianças de banhos
+Serve quando o livro antigo de "Casamentos paroquiais" é fino, cobre muitas décadas e o casal não está nele. Pode não ser o livro de casamentos, e sim o **Livro de Termos de Fiança de Banhos** da Vigairaria da Vara. Banhos são os proclamas: o noivo que vinha de fora dava um fiador e prometia trazer os papéis da terra dele.
+
+1. Leia o começo dos assentos. "Termo de Fiança", com prazo de dois ou três meses para apresentar os "Banhos Corridos", quer dizer livro de fianças.
+2. **O casal não está ali? Isso não quer dizer que não casou.** Só entrava noivo de **outra freguesia**, ou viúvo que tinha de provar a viuvez. Quem era da terra ia direto para o livro de casamentos. Se ele se perdeu, procure na freguesia da noiva, no batismo do primeiro filho e nas dispensas da diocese.
+3. **Leia todos os termos, até as assinaturas.** Fiador e testemunha assinavam de próprio punho. O termo diz também o sítio onde moravam e a freguesia de onde vinham os papéis.
+
+**Exemplo inventado:** o catálogo mostra "Batismos, Casamentos paroquiais, 1780 a 1843", com 100 imagens. Da 2 à 17 há só termos de fiança, e o resto são batismos. Bento Jatobá e Rita Curió, os dois nascidos na vila, não estão ali. Mas o tio Inácio Jatobá assina na 16, como testemunha de um vizinho.
+
+**Quando engana:** depois das fianças pode haver um pedaço do livro de casamentos de verdade, encadernado junto. Folheie até o fim. Testado em 29/12/2026, num volume de 100 imagens, de 1780 a 1843: tudo o que havia de antes de 1844, 31 páginas, era de fianças, com assinaturas de 1810 e 1822. Dica de [davimaciel1](https://github.com/davimaciel1), no [PR 511](https://github.com/jotage0410/genealogia-brasil/pull/511).
 
 ## Erro 429 não é "não achei"
 Depois de muitas buscas automáticas no mesmo dia, o serviço pode responder **429**, com aviso de que o uso passou da licença do site. A busca não aconteceu: não anote como zero. Sessão vencida é outra coisa (401).

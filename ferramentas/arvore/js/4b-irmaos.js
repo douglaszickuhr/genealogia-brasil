@@ -13,10 +13,17 @@ const paresDe = pos => VIVOS.has(pos) ? [] : (PES.get(pos)?.pares || []).map((x,
 /* Cônjuge e filhos da pessoa 1: ela à direita dos cônjuges, os filhos na linha de baixo */
 const descendentes = () => [['conjuge', 'c'], ['filhos', 'f']].flatMap(([campo, letra]) => (PES.get(1)?.[campo] || []).map((x, n) => ({ ...x, i: letra + n, pos: 1, desc: campo })));
 const relDesc = x => x.desc === 'filhos' ? (x.sexo === 'F' ? 'Filha' : 'Filho') : x.sexo === 'F' ? 'Esposa' : 'Marido';
+/* Filhos de mais de um casamento (campo `par` em cada filho): um grupo por casamento, cada um com a sua linha e, em cima dela, com quem foi */
+const gruposDesc = f => { const m = new Map(); for (const x of f) { const k = x.par || ''; if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m.size > 1 ? [...m] : null; };
+const rotDesc = k => k ? troca('com ' + k) : '';
 function lugaresDesc(w) {
-  const l = descendentes(), c = l.filter(x => x.desc === 'conjuge'), f = l.filter(x => x.desc === 'filhos'), meio = c.length ? -(w / 2 + VAO / 2) : 0;
-  return [...c.map((x, n) => ({ x, cx: -(w / 2 + (n + 1) * VAO + n * CX + CX / 2), y: -CY, h: CY, w: CX })),
-    ...f.map((x, i) => ({ x, cx: meio + (i - (f.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL }))];
+  const l = descendentes(), c = l.filter(x => x.desc === 'conjuge'), f = l.filter(x => x.desc === 'filhos'), meio = c.length ? -(w / 2 + VAO / 2) : 0, gs = c.length ? null : gruposDesc(f);
+  let fl = f.map((x, i) => ({ x, cx: meio + (i - (f.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL }));
+  if (gs) {
+    const ws = gs.map(([k, xs]) => Math.max(xs.length * (IL + IC) - IC, rotDesc(k).length * 5.6 + 8)); let x0 = -(ws.reduce((a, b) => a + b, 0) + (gs.length - 1) * GVAO) / 2; fl = [];
+    gs.forEach(([k, xs], n) => { const mx = x0 + ws[n] / 2; xs.forEach((x, i) => fl.push({ x, cx: mx + (i - (xs.length - 1) / 2) * (IL + IC), y: SOBE, h: CY, w: IL, mx, rot: rotDesc(k) })); x0 += ws[n] + GVAO; });
+  }
+  return [...c.map((x, n) => ({ x, cx: -(w / 2 + (n + 1) * VAO + n * CX + CX / 2), y: -CY, h: CY, w: CX })), ...fl];
 }
 /* Quanto os cônjuges e os filhos passam do cartão da pessoa 1, para cada lado */
 function sobraDesc(w) {
@@ -26,7 +33,11 @@ function sobraDesc(w) {
 function desenhaDesc(g, z) {
   const r = lugaresDesc(z.w), c = r.filter(q => q.x.desc === 'conjuge'), f = r.filter(q => q.x.desc === 'filhos'), y = -CY / 2;
   if (c.length) g.append(S('path', { class: 'trave', d: `M${n2(c[c.length - 1].cx + CX / 2)} ${y}H${n2(-z.w / 2)}` }));
-  if (f.length) {
+  if (f.length && f[0].mx !== undefined) { // um grupo por casamento
+    const ym = SOBE - BARRA, yt = 14, ms = [...new Set(f.map(q => q.mx))];
+    g.append(S('path', { class: 'trave', d: `M0 0V${yt}M${n2(Math.min(0, ...ms))} ${yt}H${n2(Math.max(0, ...ms))}` + ms.map(m => { const xs = f.filter(q => q.mx === m).map(q => q.cx); return `M${n2(m)} ${yt}V${ym}M${n2(Math.min(m, ...xs))} ${ym}H${n2(Math.max(m, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${SOBE}`).join(''); }).join('') }));
+    for (const m of ms) { const t = f.find(q => q.mx === m).rot; if (t) g.append(S('text', { class: 'rotDesc', x: n2(m), y: ym - 13, 'text-anchor': 'middle' }, t)); }
+  } else if (f.length) {
     const meio = c.length ? -(z.w / 2 + VAO / 2) : 0, ym = SOBE - BARRA, xs = f.map(q => q.cx);
     g.append(S('path', { class: 'trave', d: `M${n2(meio)} ${c.length ? y : 0}V${ym}M${n2(Math.min(meio, ...xs))} ${ym}H${n2(Math.max(meio, ...xs))}` + xs.map(x => `M${n2(x)} ${ym}V${SOBE}`).join('') }));
   }
@@ -40,7 +51,7 @@ function relIrm(x, plural) {
   if (x.nivel === 'provavel') s += ', provável'; else if (x.nivel === 'familia' && !x.rel) s += ', segundo a família'; else if (x.nivel === 'pista') s += ', só possível';
   return s;
 }
-const tioDe = x => { const g = ger(x.pos), t = x.sexo === 'F' ? 'tia' : 'tio'; return g < 3 ? t : t + '-' + (GRAU[g - 1] || ['', ''])[x.sexo === 'F' ? 1 : 0]; };
+const tioDe = x => { const g = ger(x.pos); if (g < 2) return ''; const t = x.sexo === 'F' ? 'tia' : 'tio'; if (g < 3) return t; const s = GRAU[g - 1]?.[x.sexo === 'F' ? 1 : 0]; return s ? t + '-' + s : ''; };
 
 /* De que lado do casal a pessoa fica: -1 esquerda, 1 direita. O homem fica à esquerda, menos quando é ele (ou ela) que
    tem outro casamento e os filhos estão do outro lado: aí o casal troca de lugar, para as linhas não se cruzarem. */
@@ -241,9 +252,9 @@ function htmlIrmao(x) {
   const ou = irmaosDe(x.pos).filter(y => y.i !== x.i);
   if (ou.length) lin.push([ou.length > 1 ? 'Outros irmãos' : ou[0].sexo === 'F' ? 'Outra irmã' : 'Outro irmão', ou.map(y => botaoIrm(y, esc(anosIrm(y)))).join('')]);
   if (x.filhos?.length) lin.push([x.filhos.length > 1 ? 'Filhos' : x.filhos[0].sexo === 'F' ? 'Filha' : 'Filho', x.filhos.map(f => `<p class="parente">${esc(nomeIrm(f))}</p>`).join('')]);
-  const N = NIVEIS[x.nivel], dito = { provavel: 'Encaixa e nada desmente, mas falta um registro que diga com todas as letras.', familia: 'A família conta. Falta achar um papel.', pista: N.diz }[x.nivel];
+  const N = NIVEIS[x.nivel], dito = { provavel: 'Encaixa e nada desmente, mas falta um registro que diga com todas as letras.', familia: 'A família conta. Falta achar um papel.', pista: N.diz }[x.nivel], tio = tioDe(x);
   return `<header class="pcab t${ramo(x.pos)}"><h2 tabindex="-1">${esc(nomeIrm(x))}</h2>${anosIrm(x) ? `<p class="anosP">${esc(maiuscula(anosIrm(x)))}</p>` : ''}
-    <p class="par">${T(maiuscula(relIrm({ ...x, nivel: null })))} de ${T(nome(x.pos))}. ${T(maiuscula(tioDe(x)) + daRaiz())}.</p></header><div class="corpo">
+    <p class="par">${T(maiuscula(relIrm({ ...x, nivel: null })))} de ${T(nome(x.pos))}.${tio ? ' ' + T(maiuscula(tio) + daRaiz()) + '.' : ''}</p></header><div class="corpo">
     ${x.vivo ? '<p class="nota">De quem está vivo a página só mostra o nome.</p>' : ''}
     ${dito ? `<div class="nivel">${amostra(x.nivel, ramo(x.pos))}<div><h3>${N.rot}</h3><p>${T(dito)}</p></div></div>` : ''}
     ${x.nota && !x.vivo ? bloco('O que se sabe', `<p>${T(maiuscula(x.nota.replace(/\.$/, '')))}.</p>`) : ''}

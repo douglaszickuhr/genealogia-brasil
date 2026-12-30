@@ -69,6 +69,36 @@ Trocar um pelo outro transforma um irmão em filho. Desenhe antes de concluir.
 3. Compare cada cópia com o livro original. A cópia ajuda a ler tinta apagada.
 4. Separe o que é assento copiado do que a testemunha "ouviu dizer aos antigos". O segundo é memória: vale como provável até achar o assento.
 
+**O grau diz em que geração procurar.** "Terceiro grau atingente ao segundo" põe o casal em comum entre os 8 bisavós de um e os 4 avós do outro. O script lê a frase do papel e compara com a sua árvore:
+
+```bash
+python3 ferramentas/parentesco.py papel "no 3.º gráo attingente ao 2.º" --casal "Bento Jatobá"
+python3 ferramentas/parentesco.py casais
+```
+
+O primeiro diz se o antepassado comum já está na árvore. Se não está, mostra quem pode ser irmão de quem, e de quem falta achar os pais. O segundo passa a árvore inteira: quem casou com parente, e em que casamento transcrito há um grau que ninguém seguiu.
+
+**Exemplo inventado.** No casamento de Bento Jatobá e Rita Curió, de 1875: "dispensados no segundo gráo de consanguinidade". São primos-irmãos, então o pai ou a mãe dele era irmão do pai ou da mãe dela. O pai de Bento é Manoel Jatobá, e a mãe de Rita é Anna Jathobá. O casamento de Anna diz que ela é filha de Simão Jatobá e Thereza Sabiá, os pais de Manoel. Pronto: são os avós dos dois, e Rita ganhou uma geração.
+
+**Nem toda dispensa é de sangue**, e as outras também abrem caminho:
+
+| No papel | Quer dizer | Onde procurar |
+|---|---|---|
+| afinidade, primeiro grau | um era viúvo de um irmão ou irmã do outro | o primeiro casamento e o óbito do cônjuge |
+| afinidade ilícita | um teve relação, fora do casamento, com parente do outro | o processo, e batismo de filho natural |
+| cognação espiritual | um batizou ou foi padrinho do outro, ou de um filho do outro | os batismos, pelos padrinhos |
+| pública honestidade | casamento contratado antes com parente próximo do outro | proclamas e processos dos anos de antes |
+
+**Até que grau era preciso pedir licença** mudou com o tempo. Não achou dispensa? Veja se naquela data ela ainda existia:
+
+| Casamento | Sangue | Afinidade |
+|---|---|---|
+| até 18/05/1918 | até o quarto grau | até o quarto, e a ilícita até o segundo ([Constituições da Bahia, de 1707](https://archive.org/details/constituicoenspr00cath), livro 1, título 67, páginas 124 a 126) |
+| de 19/05/1918 a 26/11/1983 | até o terceiro | até o segundo ([Código de 1917](https://press.vatican.va/archive/aas/documents/AAS-09-II-1917-ocr.pdf), cânones 1076 e 1077) |
+| de 27/11/1983 em diante | até primos-irmãos | só sogros, genros e enteados ([Código de 1983](https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf), cânones 1091 e 1092) |
+
+*Engana* porque a Igreja e a lei contam diferente. Até 1983 a Igreja contava só o lado mais comprido (cânone 96 do Código de 1917): primos-irmãos são segundo grau. A lei soma os dois lados ([Código Civil](https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm), artigo 1.594): os mesmos primos são quarto grau. No inventário e no cartório, o grau é o da lei. E no cartório primo casa sem licença desde o [Decreto 181, de 1890](https://www.planalto.gov.br/ccivil_03/decreto/1851-1899/d181.htm), artigo 7º: a dispensa está no casamento da igreja. Textos lidos em 30/12/2026.
+
 ## Como ler
 1. Veja o livro: lugar, ano, o que é. O título no site pode estar errado. A página diz a paróquia dela.
 2. Leia dois ou três assentos vizinhos para aprender a letra e a fórmula do padre.
@@ -86,6 +116,29 @@ A máquina troca "sessenta" por "setenta". Toda data que pesa numa conclusão se
 Exemplo inventado: a transcrição diz "filha de Simão Curió e de Clara Sabiá", e a página é descartada. Na imagem está "filha de Simão Curió e de Clara Sabiá, digo, de Bento Jatobá e de Rita Curió". Clara era a madrinha.
 
 *Engana* porque o "digo" também corrige data, idade e lugar: leia o que vem logo antes e logo depois. Testado em 26/12/2026, num batismo do começo do século 20: a transcrição do FamilySearch dava os pais errados, nós descartamos a página por causa disso, e a imagem mostrou a correção. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 305](https://github.com/jotage0410/genealogia-brasil/pull/305).
+
+## Varrer um livro inteiro pela coluna da margem
+
+Serve quando você precisa achar um sobrenome num livro de dezenas ou centenas de imagens, e esse livro não tem índice, não tem transcrição e não entra na busca por texto.
+
+Muitos livros do século XIX trazem, na margem esquerda de cada assento, **o sobrenome em letra grande**, escrito pelo próprio pároco. Era o índice dele. Dá para ler só essa coluna e pular o resto.
+
+1. Abra a imagem no maior tamanho que o site der.
+2. **Clique uma vez sobre a imagem, para ir ao tamanho nativo.** Sem esse clique a letra antiga não se lê, por mais que você amplie depois: ampliar uma imagem já reduzida só aumenta o borrão.
+3. Vá ao canto superior esquerdo e recorte **só a faixa da margem**, uma tira estreita e alta. A página inteira vira uma lista de sobrenomes.
+4. Repita na página da direita.
+5. Só abra o assento inteiro quando a margem trouxer algo parecido com o que você procura. Procure a **raiz** do nome, não a grafia exata.
+
+Exemplo inventado. Você procura Jatobá num livro de óbitos de 1819 a 1821, com 66 páginas e sem índice. Em vez de ler assento por assento, lê 66 tiras de margem e para só nas três que trazem `Jatobá`, `Jatubá` e `Jatoba`.
+
+Quando engana:
+
+- Nem todo assento tem margem. Se a tira mostrar um vão sem nome, confira o corpo da página.
+- A margem traz **quem nasceu, casou ou morreu**, e não os pais, os padrinhos e as testemunhas. Para esses não há atalho: é ler o assento.
+- Página em **tabela**, como a relação de mortos a bordo de um navio, não tem margem. Aí amplie a coluna dos nomes e assuma que a leitura é menos segura.
+- A tira não diz o ano. Confira a data em uma página a cada tantas, para saber onde você está no livro.
+
+Testado em 29/12/2026, num livro de óbitos de colônia de 1819 a 1821: 66 páginas varridas em poucas rodadas, com mais de 150 sobrenomes legíveis só pela margem. Dica de [gabiliberato](https://github.com/gabiliberato), no [PR 535](https://github.com/jotage0410/genealogia-brasil/pull/535).
 
 ## Quando há dois livros do mesmo ato
 

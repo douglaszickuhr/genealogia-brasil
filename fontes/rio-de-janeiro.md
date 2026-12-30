@@ -114,6 +114,13 @@ Exemplo inventado: Rita Curió nasceu em Nova Iguaçu em 1942. O batismo dela n�
 
 **Arquivo Nacional**, na Praça da República, Rio de Janeiro ([gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br), página abriu em 27/12/2026). Guarda inventários antigos da Corte, livros de notas da capital, processos de estrangeiros e registros de entrada no porto do Rio.
 
+**De longe, o pedido ao Arquivo Nacional é por formulário, não por e-mail.** Serve para processo, naturalização ou outro papel que não está digitalizado.
+1. Procure antes no [SIAN](https://sian.an.gov.br), que pede cadastro, e anote o código de referência. O arquivo diz que essa busca é de quem pede. **RIO** no código quer dizer que o papel está no Rio; **BSB**, em Brasília.
+2. Cadastre-se em [consulta.an.gov.br](https://consulta.an.gov.br/) e abra a solicitação.
+3. Diga de onde veio a informação (jornal, dia, página) e peça o fundo e a série, não só o nome.
+
+Exemplo inventado: um jornal de 1938 diz que Bento Jatobá respondeu a processo de expulsão. Peça de uma vez o processo na justiça, o do Ministério da Justiça e o registro de entrada. *Engana:* o Fala.BR, que aparece no site, é para acesso à informação e reclamação, e não para pesquisa. Consultar é grátis; cópia e transcrição são pagas, por tabela. Lido nas páginas oficiais em 29/12/2026; ainda não testamos um pedido até o fim. Dica de [armand1m](https://github.com/armand1m).
+
 **Arquivo Geral da Cidade do Rio de Janeiro (AGCRJ)** ([ficha no CONARQ](https://www.gov.br/conarq/pt-br/servicos-1/consulta-as-entidades-custodiadoras-de-acervos-arquivisticos-cadastradas/entidades-custodiadoras-no-estado-do-rio-de-janeiro/arquivo-geral-da-cidade-do-rio-de-janeiro), abriu em 27/12/2026). Guarda papéis municipais da cidade do Rio: licenças, impostos prediais, cemitérios municipais antigos, obras e escolas da capital.
 
 **Arquivo Público do Estado do Rio de Janeiro (APERJ)**, em Botafogo, Rio de Janeiro ([aperj.rj.gov.br](https://www.aperj.rj.gov.br)). Para documentos da antiga Província do Rio de Janeiro (cuja capital era Niterói até a fusão de 1975).
@@ -137,6 +144,7 @@ Na capital, a **Cúria Metropolitana do Rio de Janeiro** concentra livros antigo
 ## Não serviu
 
 - **Portal web do AGCRJ (`www.rio.rj.gov.br/web/agcrj` e `/web/arquivogeral`)**: deu tempo esgotado em 27/12/2026. Use a ficha no CONARQ acima para endereço e contatos atualizados.
+- **Sites da prefeitura do Rio, para quem está fora do Brasil:** em 29/12/2026, de uma rede na Holanda, `carioca.rio` e as páginas do arquivo em `rio.rj.gov.br` recusaram a conexão, também no navegador. Pode ser bloqueio a acesso de fora ou site fora do ar: não testamos de uma rede no Brasil. Não conclua que o arquivo fechou. Peça a um parente no Brasil para abrir, ou use a ficha no CONARQ. Ela é de 11/09/2020: confirme o horário antes de ir. Dica de [armand1m](https://github.com/armand1m).
 - **Domínio antigo `www.arquivonacional.gov.br`**: retornou HTTP 404 em 27/12/2026. O endereço oficial atual é [gov.br/arquivonacional/pt-br](https://www.gov.br/arquivonacional/pt-br).
 - **Portal `www.tjrj.jus.br`**: apresentou erro de certificado SSL no teste automatizado em 27/12/2026; para nascimentos e óbitos a partir de 01/08/2007, use diretamente o endereço `www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/CNO` acima no navegador.
 

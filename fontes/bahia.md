@@ -16,6 +16,7 @@ Guia escrito a partir de pesquisa real, em dezembro de 2026. O aviso sobre os ca
 | [Anais do Arquivo Público](http://www.atom.fpc.ba.gov.br/index.php/anais-do-arquivo-publico/digitalobject/browse?sort=alphabetic) | 80 arquivos em PDF, sem código. Alguns trazem resumo de inventários e tutelas de uma vila inteira | O número no nome do arquivo não é o do volume |
 | [Escrituras de Salvador, projeto EAP703](https://eap.bl.uk/project/EAP703) | Livros de notas antigos, fotografados com a Biblioteca Britânica | O índice por nome é do Arquivo Público. Pede verificação humana uma vez; depois vá devagar |
 | [Acervo do Tribunal de Justiça](https://acervo.tjba.jus.br/ConsultaWeb) | Diário Oficial e Diário da Justiça antigos, com busca por frase | Edital de casamento, eleitor, nomeação, recurso trabalhista. Cada volume é um PDF: anote o volume e a página |
+| [Inventários sumários do Arquivo Público](https://www.ba.gov.br/fpc/inventarios-sumarios), em PDF | O que há em cada fundo, com o código para pedir. O da Agricultura traz escrituras de compra e venda de 1902 em diante, algumas com o nome das partes. O do Conselho Administrativo Municipal separa por prefeitura | Grátis, sem login. [Quais servem e quais enganam](#terra-no-século-20-editais-e-inventários-do-arquivo) |
 | [Hemeroteca, por estado](https://memoria.bn.gov.br/hdb/uf.aspx) | Jornais de Salvador e do interior | O nome do jornal pode não trazer a cidade |
 | [Jornais de Caetité](https://arquivocaetite.uneb.br/jornais), no Arquivo Público Municipal | *A Penna*, de 1897 a 1943, e mais sete jornais da cidade, até 1958. São 853 edições, com as páginas em foto | Grátis, sem login. A busca do site não lê o texto do jornal: veja o passo a passo em [Fora de Salvador](#fora-de-salvador) |
 | Braz do Amaral, [*Historia da Bahia do Imperio á Republica*](https://www2.senado.leg.br/bdsf/handle/id/660943) | O que aconteceu em cada governo | Para dar contexto à história |
@@ -39,6 +40,24 @@ Exemplo inventado: Bento Jatobá, português, já estava em Salvador em 1850. Co
 - Os acentos saem trocados no texto do PDF. Busque por pedaços sem acento, ou use o script.
 - O arquivo renumerou o índice entre uma versão e outra. Anote a versão, e também estante, caixa, maço e documento.
 - O índice de testamentos dá livro e folha.
+
+## Terra no século 20: editais e inventários do arquivo
+O registro de terras da igreja é dos anos 1850. Para o século 20, o Diário Oficial publicava editais de venda de terras devolutas (terras do Estado), com **requerente, lugar, área, município e número do processo**. Serve para achar quem era posseiro num povoado que não tem livro.
+
+1. Abra o [acervo do Tribunal](https://acervo.tjba.jus.br/ConsultaWeb) e busque `venda de terras devolutas`. Depois tente o nome do povoado, com e sem acento: são buscas diferentes.
+2. Veja a data de cada volume e escolha a época que interessa.
+3. Abra o PDF e procure o povoado com Ctrl+F. Leia a lista inteira: os outros requerentes do mesmo lugar podem ser vizinhos.
+4. Anote o edital, o processo, o volume e a página. O processo original pode ter planta com os confrontantes. Esse pedido eu não testei.
+
+**Exemplo inventado:** o edital traz "Bento Jatobá, Sítio Ipê, 50 hectares". Duas linhas abaixo está "Rita Curió", no mesmo lugar.
+
+*Engana* de três jeitos: o leitor automático estraga nomes, então zero não prova ausência; o mesmo nome de povoado existe em vários municípios; e o edital mostra quem pediu a terra, não quem recebeu.
+
+**Inventários sumários do Arquivo Público:** a [página](https://www.ba.gov.br/fpc/inventarios-sumarios) tem mais de 40 PDFs. Quase todos dizem a caixa e o assunto, e não o nome das pessoas. Alguns são só imagem, sem texto para o Ctrl+F.
+
+**Bases que parecem servir e enganam:** nas [bases de dados](https://www.ba.gov.br/fpc/base-de-dados), a de aposentadorias não tem município. As de certidão de nascimento e de óbito são quase só de Salvador. Nelas, "Bonfim" costuma ser o bairro ou o sobrenome, e não Senhor do Bonfim. A de processos de terras tem muita coisa do sul do cacau e quase nada do sertão norte: conte quantas linhas há do seu município antes de acreditar no zero.
+
+**O que testei, em 29/12/2026:** "venda de terras devolutas" trouxe 64 volumes, de 1915 a 1988, e uma palavra inventada, nenhum. Em 28/12/2026 conferi na imagem um edital de 1969, com os cinco dados. Li as bases inteiras em 27 e 28/12/2026. Dica de [olucasfarias](https://github.com/olucasfarias), no [PR 620](https://github.com/jotage0410/genealogia-brasil/pull/620).
 
 ## No Arquivo Público, em Salvador
 Protocolo de setembro de 2026. Confira antes de ir na [página de serviços](https://www.ba.gov.br/fpc/arquivo-publico-servicos).
@@ -90,6 +109,14 @@ A cúria de Salvador guarda também os processos de ordenação, no [Laboratóri
   Exemplo inventado: Bento Jatobá some dos registros depois do casamento. A lista de imposto de 1921 traz "Bento Jatobá, engenho", no distrito do Ipê: ele continuava lá, e tinha engenho.
 
   *Engana:* a caixa "Termo" só procura etiqueta e anotação. "Casamento" deu zero no acervo inteiro. Em *A Penna* faltam 1906 a 1910 e 1934 a 1939. A data do site pode estar errada: a edição 96 aparece como 13/01/1991, e o cabeçalho diz 15 de janeiro de 1901. E a letra gasta confunde o leitor de texto: deu zero, olhe a página. Testado em 29/12/2026. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 344](https://github.com/jotage0410/genealogia-brasil/pull/344).
+- **Ribeira do Amparo (já foi Amparo, e passou por Pombal e Cipó):** antes de 1944 o lugar se chamava só "Amparo", e o livro onde o registro está depende do ano. Pelo [histórico do IBGE](https://biblioteca.ibge.gov.br/visualizacao/dtb/bahia/ribeiradoamparo.pdf): distrito de Pombal (hoje Ribeira do Pombal) de 1848 a 1890; município próprio, com o nome Amparo, de 1890 a 1931; distrito de Cipó de 1931 a 1958; município de novo, já como Ribeira do Amparo, desde 1958. A freguesia é Nossa Senhora do Amparo da Ribeira do Pau Grande, de 1848.
+  1. Veja o ano do registro que procura e ache, na lista acima, a quem o lugar pertencia.
+  2. Procure pelo nome da época: "Amparo" até 1943, e também o município de cima, Pombal ou Cipó.
+  3. Fazenda de divisa pode estar no vizinho: confira Itapicuru, Cipó e Soure (hoje Nova Soure) antes de dizer que não achou.
+
+  Exemplo inventado: a família diz que Bento Jatobá nasceu em 1912 numa fazenda "de Ribeira do Amparo". Em 1912 não existia esse nome: o nascimento deve estar no cartório do município de Amparo. Já o irmão dele, de 1935, estará no distrito de Amparo, município de Cipó.
+
+  *Engana:* "Amparo" sozinho também é cidade de São Paulo e da Paraíba, então escreva sempre o estado. Testei só o histórico do IBGE, em dezembro de 2026. Ainda não conferi em que coleção do FamilySearch esses livros estão. Dica de [prenansantana](https://github.com/prenansantana), no [PR 623](https://github.com/jotage0410/genealogia-brasil/pull/623).
 - **São Félix, [Arquivo Municipal](https://arquivomunicipaldesaofelix.blogspot.com):** jornais e papéis do Recôncavo.
 
 ## Cuidados daqui
