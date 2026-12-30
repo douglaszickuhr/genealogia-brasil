@@ -181,6 +181,38 @@ function S(tag, at = {}, ...f) {
   for (const x of f) if (x != null) e.append(x);
   return e;
 }
+/* Bandeira de quem nasceu fora do Brasil. É desenhada aqui porque o emoji de bandeira não aparece no Windows.
+   v: faixas em pé; h: faixas deitadas; mais: o que vai por cima, num retângulo de 18 por 12. Desenho simplificado, sem brasão. */
+const BANDEIRAS = {
+  'Alemanha': { h: ['#1a1a1a', '#d00', '#ffce00'] }, 'Angola': { h: ['#ce1126', '#1a1a1a'], mais: [['circle', { cx: 9, cy: 6, r: 2.4, fill: '#f9d616' }]] },
+  'Argentina': { h: ['#74acdf', '#fff', '#74acdf'], mais: [['circle', { cx: 9, cy: 6, r: 1.4, fill: '#f6b40e' }]] }, 'Áustria': { h: ['#ed2939', '#fff', '#ed2939'] },
+  'Bélgica': { v: ['#1a1a1a', '#fae042', '#ed2939'] }, 'Dinamarca': { h: ['#c8102e'], mais: [['path', { d: 'M5 0h2.2v12H5zM0 4.9h18v2.2H0z', fill: '#fff' }]] },
+  'Espanha': { h: ['#aa151b', '#f1bf00', '#f1bf00', '#aa151b'] }, 'França': { v: ['#0055a4', '#fff', '#ef4135'] }, 'Holanda': { h: ['#ae1c28', '#fff', '#21468b'] },
+  'Hungria': { h: ['#ce2939', '#fff', '#477050'] }, 'Irlanda': { v: ['#169b62', '#fff', '#ff883e'] }, 'Itália': { v: ['#009246', '#fff', '#ce2b37'] },
+  'Japão': { h: ['#fff'], mais: [['circle', { cx: 9, cy: 6, r: 3.6, fill: '#bc002d' }]] }, 'Líbano': { h: ['#ed1c24', '#fff', '#fff', '#ed1c24'], mais: [['path', { d: 'M9 3.2 12 8.6H6z', fill: '#00a651' }]] },
+  'Lituânia': { h: ['#fdb913', '#006a44', '#c1272d'] }, 'Luxemburgo': { h: ['#ed2939', '#fff', '#00a1de'] }, 'Nigéria': { v: ['#008751', '#fff', '#008751'] },
+  'Paraguai': { h: ['#d52b1e', '#fff', '#0038a8'] }, 'Polônia': { h: ['#fff', '#dc143c'] },
+  'Portugal': { v: ['#060', '#060', '#f00', '#f00', '#f00'], mais: [['circle', { cx: 7.2, cy: 6, r: 2.3, fill: '#fff', stroke: '#ffd700', 'stroke-width': 1 }]] },
+  'Romênia': { v: ['#002b7f', '#fcd116', '#ce1126'] }, 'Rússia': { h: ['#fff', '#0039a6', '#d52b1e'] }, 'Suécia': { h: ['#006aa7'], mais: [['path', { d: 'M5 0h2.2v12H5zM0 4.9h18v2.2H0z', fill: '#fecc00' }]] },
+  'Síria': { h: ['#007a3d', '#fff', '#1a1a1a'], mais: [['path', { d: 'M4 6h2M8 6h2M12 6h2', stroke: '#ce1126', 'stroke-width': 1.6 }]] },
+  'Suíça': { h: ['#d52b1e'], mais: [['path', { d: 'M7.8 2.4h2.4v2.4h2.4v2.4h-2.4v2.4H7.8V7.2H5.4V4.8h2.4z', fill: '#fff' }]] }, 'Ucrânia': { h: ['#0057b7', '#ffd700'] },
+  'Uruguai': { h: ['#fff', '#0038a8', '#fff', '#0038a8', '#fff'], mais: [['path', { d: 'M0 0h7v6.4H0z', fill: '#fff' }], ['circle', { cx: 3.5, cy: 3.2, r: 1.7, fill: '#fcd116' }]] }
+};
+const BAND = new Map(Object.keys(BANDEIRAS).map(k => [chato(k), k])); BAND.set('paises baixos', 'Holanda');
+/* O país de nascimento: o campo "pais", a região do lugar ou a última parte do texto ("1844, em Trento, Itália"). Brasil, vivo e país sem desenho não dão bandeira. */
+function paisDe(pos) {
+  const n = PES.get(pos)?.nasc; if (!n || VIVOS.has(pos)) return null;
+  const fim = s => BAND.get(chato(String(s || '').split(/,|\bem /).pop().trim())) || null;
+  return n.pais ? fim(n.pais) : LUG.has(n.lugar) ? fim(LUG.get(n.lugar).regiao) : fim(n.texto);
+}
+function bandeira(pais, w = 18) { // um <g> com o canto de cima, à esquerda, no zero
+  const b = BANDEIRAS[pais], l = b.v || b.h, k = (b.v ? 18 : 12) / l.length;
+  return S('g', { class: 'band', transform: `scale(${n2(w / 18 * 100) / 100})` }, S('title', {}, `Nasceu fora do Brasil: ${pais}`),
+    ...l.map((c, i) => S('rect', b.v ? { x: n2(i * k), y: 0, width: n2(k + .05), height: 12, fill: c } : { x: 0, y: n2(i * k), width: 18, height: n2(k + .05), fill: c })),
+    ...(b.mais || []).map(([t, a]) => S(t, a)), S('rect', { x: 0, y: 0, width: 18, height: 12, fill: 'none', stroke: '#4a5266', 'stroke-width': .9 }));
+}
+const bandeiraH = pais => { const s = S('svg', { class: 'bandH', viewBox: '-1 -1 20 14', role: 'img', 'aria-label': pais }); s.append(bandeira(pais)); return s.outerHTML; };
+const legendaBand = () => { const l = [...new Set([...PES.keys()].map(paisDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt')); return l.length ? `<details class="bandL"><summary>${bandeiraH(l[0])}Nasceu fora do Brasil</summary><ul>${l.map(p => `<li>${bandeiraH(p)}${p}</li>`).join('')}</ul></details>` : ''; };
 const n1 = x => Math.round(x * 10) / 10, n2 = x => Math.round(x * 100) / 100;
 
 /* Medir e quebrar nomes */

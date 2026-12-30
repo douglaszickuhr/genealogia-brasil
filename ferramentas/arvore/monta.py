@@ -465,7 +465,7 @@ def monta(dados, fotos, sem_vivos=False, hoje=None):
             v = p.get(k)
             v = {'texto': str(v)} if isinstance(v, (str, int)) and v else v if isinstance(v, dict) else None
             if v:
-                v = {'texto': str(v.get('texto') or v.get('ano') or ''), 'ano': ano_de(v.get('ano')), 'lugar': v.get('lugar') or None}
+                v = {'texto': str(v.get('texto') or v.get('ano') or ''), 'ano': ano_de(v.get('ano')), 'lugar': v.get('lugar') or None, **({'pais': str(v['pais'])} if v.get('pais') else {})}
             p[k] = v
         for k in ('outros_nomes', 'historia', 'duvidas'):
             p[k] = [str(x) for x in lista(p.get(k)) if x]

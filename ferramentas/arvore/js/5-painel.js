@@ -63,7 +63,7 @@ function htmlPessoa(pos) {
       <p>${T(ps.por_que || NIVEIS[n].diz)}</p>
       ${ps.contra ? `<h4>O que pesa contra</h4><p>${T(ps.contra)}</p>` : ''}${ps.falta ? `<h4>${n === 'certo' ? 'Papel para guardar' : 'O que falta'}</h4><p>${T(ps.falta)}</p>` : ''}
       <p class="passo">Isto vale para o passo entre ${T(primeiro(pos))} e ${eMulher(pos >> 1) ? 'a filha' : 'o filho'}, ${T(nome(pos >> 1))}.</p></div></div>`;
-  const nasc = [['Nasceu', p.nasc], ['Morreu', p.morte]].filter(x => x[1] && x[1].texto).map(([a, b]) => `<div><dt>${a}</dt><dd>${T(b.texto)}</dd></div>`).join('');
+  const nasc = [['Nasceu', p.nasc], ['Morreu', p.morte]].filter(x => x[1] && x[1].texto).map(([a, b]) => `<div><dt>${a}</dt><dd>${a === 'Nasceu' && paisDe(pos) ? bandeiraH(paisDe(pos)) + ' ' : ''}${T(b.texto)}</dd></div>`).join('');
   const outros = (p.outros_nomes || []).length ? `<div><dt>Também aparece como</dt><dd>${p.outros_nomes.map(T).join('<br>')}</dd></div>` : '';
   const fatos = [...(p.fatos || [])].sort((a, b) => (a.ano || 9999) - (b.ano || 9999)).map(f => {
     const ds = (f.docs || []).map(k => DOCS.get(k)).filter(Boolean), fd = ds.find(foto);

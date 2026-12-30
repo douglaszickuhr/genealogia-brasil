@@ -425,3 +425,8 @@ dialog::backdrop{background:#17336fb8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @keyframes aparece{from{opacity:0}}
+
+/* Bandeira de quem nasceu fora do Brasil */
+.band{pointer-events:none}
+.bandH{width:20px;height:14px;display:inline-block;vertical-align:-2px;flex:none}
+.bandL{margin-top:4px}.legenda .bandL summary{display:flex;align-items:center;gap:9px;color:inherit}.bandL summary .bandH{width:30px;height:20px}.bandL ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;max-width:230px}.bandL li{display:flex;align-items:center;gap:6px;padding:0;margin:0}

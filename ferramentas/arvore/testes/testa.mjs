@@ -225,6 +225,17 @@ async function testa(b, arq, [tela, width, height]) {
   });
   ok(!vazaPar, 'busca ou painel de outro parceiro vazou nome de irmão vivo');
 
+  // bandeira: só de quem nasceu fora do Brasil e já morreu
+  const band = await p.evaluate(() => {
+    const q = [...PES.keys()].find(q => q > 1 && !VIVOS.has(q)), x = PES.get(q), antes = x.nasc, t = n => { x.nasc = n; return paisDe(q); };
+    const r = [t({ texto: '1844, em Trento, Itália' }), t({ texto: 'em Alemanha' }), t({ texto: '1830, em Pomerânia', pais: 'Polônia' }), t({ texto: '1899, em Juiz de Fora' }), t({ texto: '1901' }), t(null)];
+    t({ texto: 'em Itália' }); modo('arvore'); arvore.desenha(); r.push($$(`#svgArvore .cel[data-pos="${q}"] .band`).length); x.nasc = antes; arvore.desenha();
+    modo('leque'); const l = [...leque.geo.keys()].filter(q => q !== leque.raiz && PES.has(q) && !VIVOS.has(q)), a = l.map(q => PES.get(q).nasc); // no leque, todas as casas, até as estreitas
+    l.forEach(q => { PES.get(q).nasc = { texto: 'em Itália' }; }); leque.desenha(); r.push(l.length > 0 && l.every(q => $$(`#svgLeque .rot[data-de="${q}"] .band`).length === 1));
+    l.forEach((q, i) => { PES.get(q).nasc = a[i]; }); leque.desenha(); modo('arvore'); return r.join();
+  });
+  ok(band === 'Itália,Alemanha,Polônia,,,,1,true', `bandeira do país de nascimento: ${band}`);
+
   // a janela muda de tamanho sem quebrar
   for (const [w, h] of [[1100, 700], [768, 1024], [360, 640], [844, 390], [width, height]]) {
     await p.setViewportSize({ width: w, height: h }); await esp(120);
